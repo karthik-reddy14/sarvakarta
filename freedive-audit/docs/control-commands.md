@@ -1,0 +1,103 @@
+# Using Pip over apps
+
+[Set up Freedive Control](ANDROID.md#try-a-command) on Android 12 or later. Drag Pip to move it. Tap to open the prompt, then type or use the microphone. Pip waits for the final transcript before acting.
+
+## Try it from Home
+
+| Ask | Watch for |
+| --- | --- |
+| “Why do leaves change color?” | A short answer appears over the current app. |
+| “Draft a short email asking Jo to move rehearsal to Friday.” | A card shows a subject and an unsent message. |
+| “Search for axolotl.” | A brief preview of the query, then a Google search. |
+| “Show me the timer in Clock, then search Google for leaf sheep.” | Pip visits Timer before switching apps. Name the site when a search follows another step. |
+| “Open Clock, then show me the stopwatch.” | Pip opens Clock, reads the available controls and finds the stopwatch. |
+| “Where is the timer in Clock?” | Pip’s cursor points to Timer without tapping. |
+| “What is 7 times 9 in Calculator?” | Pip taps the keypad and checks the result for 63. |
+| “Open Files and search for orchids.” | The query goes into the named app’s empty search field. |
+| “Draw a hummingbird at a flower.” | The drawing builds up line by line. Save it or dismiss it. |
+
+These requests show the kind of goal you can give a model. Results depend on the model and on the labels, gestures and search behavior the receiving app exposes.
+
+## What Pip can see
+
+**Goal only** is the default after choosing a model. Pip can answer general questions, draft an email, open a named app, submit a public search or draw on its own page. Check the destination yourself after a handoff.
+
+**Agent mode** shares the goal, the foreground app’s name, visible labels and controls, relevant app names and recent progress with [your selected model](custom-models.md). At each step the model can propose one action. Pip checks it against what Android currently exposes. Controls, images and model replies can contain misleading instructions. Only the request you supplied sets the goal.
+
+**[Live mode](custom-models.md#live-mode)** sends changes to the screen and partial voice transcripts to a compatible Realtime session. It starts on mic tap or typed submission. Android checks the final words and a fresh screen before acting. A launch reply can name a tab to select or a control to point to. Pip still previews and checks each action separately.
+
+**Share screenshots** adds an image of the active app window on supported Android 14+ devices. It starts off. Pip can still use labels without an image. Keep private information off screen when testing.
+
+## Answers over apps
+
+Ask a general question, or enable **Agent mode** and ask `What does this screen mean?` Pip shows up to 480 characters of plain text. With screen access, it looks for space near the relevant label and tries to keep that label, controls and the keyboard visible.
+
+Drag the header to move the card or tap it to switch between the top and bottom. Scroll inside the card to read more. Use the close button to dismiss it. A tap outside also reaches the app beneath it. Treat the reply as the model’s explanation and check important details yourself.
+
+## Draft an email
+
+Tell Pip what you want to say, who it’s for and how it should sound. Try *“Write a warm thank you email to the volunteers who cleaned the beach on Saturday.”* Leave out email addresses and sensitive details.
+
+The drafting request contains just your words and drafting instructions. In Live mode, the provider may already have received screen updates and partial transcripts before Pip recognizes a draft and disconnects. To avoid sharing screen content, type the draft request or turn off Live mode before speaking.
+
+Read the draft on the card. You can drag it, scroll through it or close it. **Copy draft** puts the subject and message on the Android clipboard. **Open in mail** offers the draft to a mail app with the recipient left blank. Some apps may ignore the supplied text or need you to sign in. Check the details, add the recipient and send it yourself.
+
+## Pause, review and stop
+
+- While a run has screen access, Android reports changes to the current window. Pip rechecks the target before acting and looks for the result before choosing another step. It also checks after a short wait if the app sends no event.
+- **Quick navigation** is on initially. Public searches, opening a named app, ordinary navigation and entering the requested search topic into an eligible empty search field can run after a short preview. Turn Quick navigation off in Settings to review steps individually.
+- **Allow once** applies to the step shown. Changes such as editing another empty field or drawing inside an app need review. A changed target invalidates approval. Pip leaves purchases, sending, deletion, login and permission decisions to you.
+- **Pause** interrupts planning or a quick preview and pauses screen updates. **Resume** checks the screen again. Tap the red square to stop the run, cancel the request and discard pending replies. Android can finish an action already dispatched. Stop cannot undo changes or recall data already sent.
+- **Done** can quote a visible result, identify a selected tab, confirm a local numerical comparison, point to a target or finish Pip’s own drawing. **Check the result** means another app needs you to verify the outcome. A model can still choose the wrong control or misinterpret a label.
+
+## Search from Home
+
+For a public search, the model supplies a destination and the topic from your request. Android opens Google or YouTube with that query. The destination can keep its own history. On a recognized YouTube app error, Pip can try the same search once in the default browser. It stops at account setup or verification.
+
+For a local search, name the app and the topic. Pip checks the app and the full query before typing. It leaves existing text alone. A result list or a “No matches” message can appear after the search box changes.
+
+## Drawing
+
+Pip’s cursor follows each curve and lifts between strokes. Its own page supports eight colors. **Save** writes a finished PNG to **Pictures/Freedive** on the device.
+
+With **Quick navigation** on and a streaming model, Pip can preview complete strokes on its own page while the model draws. Each stroke passes a separate check. Pip validates the full drawing and compares it with the preview before offering **Save**. Stopping the run or receiving an invalid drawing clears the preview.
+
+For a separate drawing app, open a blank document and ask `Sketch a mountain on this canvas`. The app needs to expose a clear drawing area such as **Drawing canvas**. Pip waits for the complete drawing and your approval of the destination and stroke count. It checks the canvas and the windows above it before each stroke. A keyboard, overlapping control or changed window stops the drawing. The receiving app controls the brush. An accepted gesture cannot prove that the app painted or saved the line.
+
+## Manual controls
+
+Without a model, or with **Use my model** switched off in the panel, the local command parser handles explicit actions. These commands use visible control names. Adapt the labels to the app on your phone.
+
+| Request | What it does |
+| --- | --- |
+| `Inspect screen` | List visible labels and their roles. |
+| `Point to Search` | Mark a single matching control. |
+| `Point to #3` or `Tap number 3` | Use a number from the last inspection. Numbered taps need review. |
+| `Tap Search` or `Long press Notes` | Use a named Android action. |
+| `Tap at 245, 380` | Resolve one labeled control containing the coordinates. |
+| `Type “orchids” into “Title”` | Fill a single empty named field after review. |
+| `Search this app for “orchids”` | Use the app’s search control, an empty field and its submit action. |
+| `Read the row for “Project Atlas”` | Show other visible text on the same row. |
+| `Is “Timer” selected?` | Check the state of a single-selection group. |
+| `Scroll down until “Downloads”` | Stop after finding the label or after six scrolls. |
+| `Drag “Draft” to “Archive”` | Review a native Android drag on Android 12L+ when both controls support it. |
+
+### Chain actions
+
+In manual mode join up to six taps, long presses, text entries and scrolls with `then`, `->` or `→`. For example, try `Tap “New” → Type “orchids” into “Title”` in a test app with those exact labels. Stop if the field has content. An app or window change ends the sequence.
+
+### Other languages
+
+| Language | Example |
+| --- | --- |
+| Chinese | `点击“搜索”` |
+| Spanish | `Toca Buscar` |
+| French | `Appuie sur Rechercher` |
+| German | `Tippe auf Suchen` |
+| Japanese | `「検索」をタップ` |
+
+See [more screen phrases](control-languages.md) and the [destination catalog](languages.md). The model’s language support is separate from the local parser.
+
+## Limits
+
+One goal can contain up to 512 characters. A label can have up to 96 and an entry up to 200. The agent allows 20 decisions over four minutes, three consecutive waits and two retries after a failed step. A review expires after 25 seconds. Some apps block Accessibility or omit controls. A system settings page opens only by name, then Pip hands back control.
